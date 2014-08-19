@@ -5,6 +5,8 @@ Data in Aion can be accessed via a RESTful API. The endpoints are documented bel
 
 ### Insert Point
 
+Inserts a point into Aion
+
 | Method | URL |
 |:------:|:---:|
 | POST | `/v1/series/{SeriesID}` |
@@ -29,6 +31,8 @@ Data in Aion can be accessed via a RESTful API. The endpoints are documented bel
 | 501 Service Unavailable | Backing database could not be contacted |
 
 ### Create Series
+
+Creates a series in aion with a given set of context tags
 
 | Method | URL |
 |:------:|:---:|
@@ -63,6 +67,8 @@ Data in Aion can be accessed via a RESTful API. The endpoints are documented bel
 
 ### Query Series
 
+Queries points from a series at a given level
+
 | Method | URL |
 |:------:|:---:|
 | GET | `/v1/series/{SeriesID` |
@@ -94,3 +100,28 @@ Data in Aion can be accessed via a RESTful API. The endpoints are documented bel
 | 200 OK | The query completed successfully |
 | 400 Bad Request | Missing or invalid query parameters |
 | 501 Service Unavailable | The backing database could not be accessed |
+
+### Tag Query
+
+Finds a list of series that fit the given list of tags.
+
+| Method | URL |
+|:------:|:---:|
+| GET | `/v1/series` |
+
+#### Query Parameters
+
+There are no set query parameters for a **tag query**. Instead, the query parameters are all parsed as tags, with the name of the query parameter being the name of the tag, and the value, the value. For example, doing a GET to `/v1/series?destination=google.com` would return a list of all series with the tag `destination: "google.com"`.
+
+#### Returns
+
+````json
+[
+    "c682fcee-f713-461f-b540-22c332c7d772"
+]
+````
+
+| Status | Condition |
+|:------:|-----------|
+| 200 OK | The query completed successfully |
+| 501 Service Unavailable | The tag storage system couldn't be accessed |
