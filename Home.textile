@@ -1,0 +1,17 @@
+h1. Overview
+
+Aion is a time-series database library and API that fixes a couple common problems
+with modern time-series databases.
+
+* Tags can be queried quickly because they are stored separately from the data
+* Data (at least at some granularity) can be kept for long periods of time
+* Aggregated data can be queried quickly (in web-page load time)
+
+Aion compresses its data to allow for data to be kept for long periods of time,
+but also has the ability to perform rollups on the fly, ensuring that (at least
+at some granularity), data could be kept forever.
+
+These on-the-fly rollups also allow for fast querying of rolled-up data. It's
+not necessary to iterate through 100,000 data points to find 5 minute averages.
+These common aggregations are actually *stored* within Aion, and can be queried
+quickly, or used to generate more complicated aggregations at query time.
