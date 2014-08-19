@@ -1,4 +1,3 @@
-# RESTful API
 Data in Aion can be accessed via a RESTful API. The endpoints are documented below.
 
 ## Write endpoints

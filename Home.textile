@@ -1,5 +1,3 @@
-h1. Overview
-
 Aion is a time-series database library and API that fixes a couple common problems
 with modern time-series databases.
 
