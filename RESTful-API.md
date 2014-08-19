@@ -71,7 +71,7 @@ Queries points from a series at a given level
 
 | Method | URL |
 |:------:|:---:|
-| GET | `/v1/series/{SeriesID` |
+| GET | `/v1/series/{SeriesID}` |
 
 #### Query Parameters
 
@@ -125,3 +125,36 @@ There are no set query parameters for a **tag query**. Instead, the query parame
 |:------:|-----------|
 | 200 OK | The query completed successfully |
 | 501 Service Unavailable | The tag storage system couldn't be accessed |
+
+### Query
+
+Runs a query based on tags against the Aion database. Will return all datapoints with context tags matching the passed tags.
+
+**WARNING**: If you know you only want to access one series, please use the [Query Series](#query-series) endpoint, as it will not access the tag system, making it faster.
+
+| Method | URL |
+|:------:|:---:|
+| GET | `/v1/datapoints` |
+
+#### Query Parameters
+
+Like a **tag query**, there are no set query parameters for a Query. Instead, all passed query parameters are interpreted as `tag=value` pairs.
+
+#### Returns
+
+````json
+[
+    {
+        "timestamp": "2014-08-04T15:49:42-06:00",
+        "attributes": {
+            "raw": 79.1
+        }
+    }
+]
+````
+
+| Status | Condition |
+|:------:|-----------|
+| 200 OK | The query completed successfully |
+| 400 Bad Request | No context tags were passed as query parameters |
+| 501 Service Unavailable | One of the backing stores (tags or data) couldn't be accessed |
