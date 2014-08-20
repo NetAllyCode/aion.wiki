@@ -142,14 +142,16 @@ Like a **tag query**, there are no set query parameters for a Query. Instead, al
 #### Returns
 
 ````json
-[
-    {
-        "timestamp": "2014-08-04T15:49:42-06:00",
-        "attributes": {
-            "raw": 79.1
+{
+    "cec8d71a-f74a-4626-8de1-befff1b92af2": [
+        {
+            "timestamp": "2014-08-04T15:49:42-06:00",
+            "attributes": {
+                "raw": 79.1
+            }
         }
-    }
-]
+    ]
+}
 ````
 
 | Status | Condition |
