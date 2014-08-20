@@ -131,6 +131,8 @@ Runs a query based on tags against the Aion database. Will return all datapoints
 
 **WARNING**: If you know you only want to access one series, please use the [Query Series](#query-series) endpoint, as it will not access the tag system, making it faster.
 
+**WARNING**: This API call will potentially make API calls to retrieve series data from nodes other than this one.
+
 | Method | URL |
 |:------:|:---:|
 | GET | `/v1/datapoints` |
