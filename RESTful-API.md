@@ -41,10 +41,8 @@ Creates a series in aion with a given set of context tags
 
 ````json
 {
-  "tags": {
-    "destination": "google.com",
-    "source": "probe0"
-  }
+  "destination": "google.com",
+  "source": "probe0"
 }
 ````
 
